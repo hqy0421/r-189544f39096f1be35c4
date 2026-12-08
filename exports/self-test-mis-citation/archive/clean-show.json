@@ -1,0 +1,73 @@
+{
+  "id": "miscite-demo",
+  "segments": [
+    {
+      "id": "main",
+      "speaker": "chief-anchor",
+      "language": "es",
+      "at_ms": 1000
+    },
+    {
+      "id": "ghost",
+      "speaker": "redacted",
+      "language": "xx",
+      "at_ms": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "main-de",
+      "segment_id": "main",
+      "target": "de",
+      "budget_ms": 2000
+    }
+  ],
+  "windows": [
+    {
+      "id": "w-mesa-es-en",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en",
+      "start_ms": 0,
+      "end_ms": 20000
+    },
+    {
+      "id": "w-bruecke-en-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de",
+      "start_ms": 0,
+      "end_ms": 20000
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "main-pivot",
+      "segment_id": "main",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en",
+      "heard_ms": 1100,
+      "voiced_ms": 1400
+    },
+    {
+      "id": "main-relay-de",
+      "segment_id": "main",
+      "parent_id": "ghost-pivot",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de",
+      "heard_ms": 1500,
+      "voiced_ms": 1800
+    },
+    {
+      "id": "ghost-pivot",
+      "segment_id": "ghost",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en",
+      "heard_ms": 1100,
+      "voiced_ms": 1400
+    }
+  ]
+}

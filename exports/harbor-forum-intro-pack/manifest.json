@@ -1,0 +1,248 @@
+{
+  "format": "languagerelay-segment-pack",
+  "format_version": "1",
+  "pack_id": "harbor-forum-intro-pack",
+  "created_at": "2026-12-08T08:43:37Z",
+  "generator": "languagerelay/internal/export 1",
+  "source": {
+    "show_id": "harbor-forum",
+    "path": "fixtures/forum.json",
+    "snapshot_sha256": "480be81550e73a2706da51e7347dbbaa595c7740b00ac3a5c75b109c88fe2579",
+    "source_bytes_sha256": "8c55c913846ed9db8fd087fa594581080279bb09d82fac83078dc043e048ff52"
+  },
+  "target_segment": {
+    "id": "intro",
+    "speaker": "facilitator",
+    "language": "es",
+    "at_ms": 1000
+  },
+  "observation_points": [
+    {
+      "at_ms": 1000,
+      "kind": "origin_available",
+      "label": "目标原讲段可听起点（场内时钟）",
+      "source": "segment:intro.at_ms"
+    },
+    {
+      "at_ms": 1799,
+      "kind": "transition_before",
+      "label": "交接 intro-relay-de 正确链完成前 1 ms；更早的候选及其断点已可观察",
+      "source": "handoff:intro-relay-de.voiced_ms-1"
+    },
+    {
+      "at_ms": 1800,
+      "kind": "completion",
+      "label": "交接 intro-relay-de 译出完成时点（新候选进入观察范围）",
+      "source": "handoff:intro-relay-de.voiced_ms"
+    },
+    {
+      "at_ms": 1950,
+      "kind": "settled",
+      "label": "目标段最后一条译出 intro-relay-it 完成，本段结论落定",
+      "source": "handoff:intro-relay-it.voiced_ms"
+    }
+  ],
+  "event_timeline": [
+    {
+      "kind": "origin_available",
+      "at_ms": 1000
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1020,
+      "handoff_id": "intro-direct-fr",
+      "booth": "salon",
+      "from": "es",
+      "to": "fr"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1100,
+      "handoff_id": "intro-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1250,
+      "handoff_id": "intro-early-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1400,
+      "handoff_id": "intro-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1500,
+      "handoff_id": "intro-relay-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1550,
+      "handoff_id": "intro-relay-it",
+      "booth": "ponte",
+      "from": "en",
+      "to": "it"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1600,
+      "handoff_id": "intro-early-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1700,
+      "handoff_id": "intro-direct-fr",
+      "booth": "salon",
+      "from": "es",
+      "to": "fr"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1800,
+      "handoff_id": "intro-relay-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1950,
+      "handoff_id": "intro-relay-it",
+      "booth": "ponte",
+      "from": "en",
+      "to": "it"
+    }
+  ],
+  "included": {
+    "segments": [
+      "intro"
+    ],
+    "demands": [
+      "intro-de",
+      "intro-it",
+      "intro-fr"
+    ],
+    "windows": [
+      "w-es-en",
+      "w-en-de",
+      "w-en-it",
+      "w-es-fr",
+      "w-es-en-bis"
+    ],
+    "handoffs": [
+      "intro-relay-de",
+      "intro-early-de",
+      "intro-pivot",
+      "intro-relay-it",
+      "intro-direct-fr"
+    ]
+  },
+  "excluded": [
+    {
+      "kind": "demand",
+      "id": "closing-de",
+      "reason": "demand_of_another_segment"
+    },
+    {
+      "kind": "demand",
+      "id": "closing-it",
+      "reason": "demand_of_another_segment"
+    },
+    {
+      "kind": "demand",
+      "id": "question-es",
+      "reason": "demand_of_another_segment"
+    },
+    {
+      "kind": "handoff",
+      "id": "closing-orphan-de",
+      "reason": "handoff_outside_target_closure"
+    },
+    {
+      "kind": "handoff",
+      "id": "question-inverse",
+      "reason": "handoff_outside_target_closure"
+    },
+    {
+      "kind": "segment",
+      "id": "closing",
+      "reason": "other_original_segment_not_in_closure"
+    },
+    {
+      "kind": "segment",
+      "id": "question",
+      "reason": "other_original_segment_not_in_closure"
+    }
+  ],
+  "redaction_tombstones": [],
+  "mis_citations": [],
+  "consistency": {
+    "compared_at_ms": [
+      1000,
+      1799,
+      1800,
+      1950
+    ],
+    "golden_equals_pack_recompute": true,
+    "pack_report_artifacts_match_recompute": true,
+    "mis_citations_preserved": 0,
+    "redacted_segments": 0
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "role": "中文交接说明、结论对照表与复算步骤"
+    },
+    {
+      "path": "manifest.json",
+      "role": "包清单：源指纹、观察时点、依赖闭包与误引台账"
+    },
+    {
+      "path": "mis-citations.json",
+      "role": "误引事实台账（本次无误引时为空列表）"
+    },
+    {
+      "path": "verify.sh",
+      "role": "离线一键复算与完整性校验入口"
+    },
+    {
+      "path": "bin/relaypack",
+      "role": "linux/amd64 独立复算/校验工具（与服务端同一 replay 引擎）"
+    },
+    {
+      "path": "archive/clean-show.json",
+      "role": "干净档案：可直接导入 LanguageRelay 的场次文档"
+    },
+    {
+      "path": "reports/full-at-<ms>.json",
+      "role": "整场档案在各观察时点、目标段范围的 replay 金标准报告"
+    },
+    {
+      "path": "reports/pack-at-<ms>.json",
+      "role": "用包内干净档案经同一引擎复算的报告"
+    },
+    {
+      "path": "evidence/full-<segment>-at-<ms>.csv",
+      "role": "整场 /evidence 同口径原始证据 CSV"
+    },
+    {
+      "path": "checksums.txt",
+      "role": "包内全部文件的 SHA-256"
+    }
+  ]
+}

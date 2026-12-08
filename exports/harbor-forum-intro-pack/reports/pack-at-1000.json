@@ -1,0 +1,55 @@
+{
+  "show_id": "harbor-forum",
+  "as_of_ms": 1000,
+  "segment_id": "intro",
+  "results": [
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-de",
+        "segment_id": "intro",
+        "target": "de",
+        "budget_ms": 1000
+      },
+      "status": "missing",
+      "candidates": []
+    },
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-fr",
+        "segment_id": "intro",
+        "target": "fr",
+        "budget_ms": 1100
+      },
+      "status": "missing",
+      "candidates": []
+    },
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-it",
+        "segment_id": "intro",
+        "target": "it",
+        "budget_ms": 450
+      },
+      "status": "missing",
+      "candidates": []
+    }
+  ]
+}

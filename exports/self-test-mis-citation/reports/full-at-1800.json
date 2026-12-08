@@ -1,0 +1,33 @@
+{
+  "show_id": "miscite-demo",
+  "as_of_ms": 1800,
+  "segment_id": "main",
+  "results": [
+    {
+      "origin": {
+        "id": "main",
+        "speaker": "chief-anchor",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "main-de",
+        "segment_id": "main",
+        "target": "de",
+        "budget_ms": 2000
+      },
+      "status": "broken",
+      "candidates": [
+        {
+          "id": "main-relay-de",
+          "voiced_ms": 1800,
+          "fault": {
+            "code": "different_original",
+            "at_hop": "main-relay-de",
+            "related_id": "ghost-pivot"
+          }
+        }
+      ]
+    }
+  ]
+}

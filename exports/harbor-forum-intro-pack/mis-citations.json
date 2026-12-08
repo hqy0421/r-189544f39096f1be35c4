@@ -1,0 +1,6 @@
+{
+  "format": "languagerelay-segment-pack/mis-citations",
+  "format_version": "1",
+  "policy": "台账只记录误引事实与稳定编号；被误引原讲段的 speaker 与原讲记录内容不进入本包，archive/clean-show.json 以 redacted/xx/0 墓碑占位维持引用可解析。",
+  "mis_citations": []
+}

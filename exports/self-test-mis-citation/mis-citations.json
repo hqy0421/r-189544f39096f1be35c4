@@ -1,0 +1,21 @@
+{
+  "format": "languagerelay-segment-pack/mis-citations",
+  "format_version": "1",
+  "policy": "台账只记录误引事实与稳定编号；被误引原讲段的 speaker 与原讲记录内容不进入本包，archive/clean-show.json 以 redacted/xx/0 墓碑占位维持引用可解析。",
+  "mis_citations": [
+    {
+      "id": "misref-main-relay-de-ghost-pivot",
+      "kind": "cross_segment_parent",
+      "citing_handoff_id": "main-relay-de",
+      "citing_field": "parent_id",
+      "cited_handoff_id": "ghost-pivot",
+      "cited_segment_id": "ghost",
+      "fault_code": "different_original",
+      "observable_at_ms": [
+        1800
+      ],
+      "treatment": "fact_preserved_other_segment_record_excluded",
+      "note": "该交接以 parent_id 引用了登记在另一原讲段 ghost 名下的交接 ghost-pivot；回放裁决为 different_original（上游来自其他原讲段）。本包保留引用关系与断点，不收录被误引段的讲者代号与原讲记录内容，archive/clean-show.json 中仅放 redacted 墓碑以维持档案可导入与断点一致。"
+    }
+  ]
+}

@@ -14,6 +14,26 @@ const (
 	Covered = "covered"
 )
 
+// Fault codes emitted by trace. They are part of the replay JSON contract and
+// are mirrored by the browser's Chinese fault labels.
+const (
+	FaultUpstreamUnobserved       = "upstream_unobserved"
+	FaultDifferentOriginal        = "different_original"
+	FaultCyclicReference          = "cyclic_reference"
+	FaultUpstreamLanguageMismatch = "upstream_language_mismatch"
+	FaultBeyondTwoHops            = "beyond_two_hops"
+	FaultOriginalLanguageMismatch = "original_language_mismatch"
+	FaultHeardBeforeReady         = "heard_before_ready"
+	FaultVoicedBeforeHeard        = "voiced_before_heard"
+	FaultDirectionNotCovered      = "direction_not_covered"
+	FaultUnknownBooth             = "unknown_booth"
+	FaultOutsideCoverage          = "outside_coverage"
+)
+
+// DifferentOriginal is the fault code for a parent handoff registered against
+// another original segment — the "mis-citation of another original segment".
+const DifferentOriginal = FaultDifferentOriginal
+
 type Scope struct {
 	SegmentID string
 	AtMS      *int64

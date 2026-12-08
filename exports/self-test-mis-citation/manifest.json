@@ -1,0 +1,183 @@
+{
+  "format": "languagerelay-segment-pack",
+  "format_version": "1",
+  "pack_id": "miscite-demo-main-pack",
+  "created_at": "2026-12-08T08:43:49Z",
+  "generator": "languagerelay/internal/export 1",
+  "source": {
+    "show_id": "miscite-demo",
+    "path": "/tmp/tmp.f3pw2UYSFz/source.json",
+    "snapshot_sha256": "7af82c7e423698f4cc6adae2f7ec4ec91c27ab679c86de0cfee753615c7dba63",
+    "source_bytes_sha256": "b8d5ef8e68a7fc595cac88d0870e137e68ae687cfc75449b9eed27b02b2aab4e"
+  },
+  "target_segment": {
+    "id": "main",
+    "speaker": "chief-anchor",
+    "language": "es",
+    "at_ms": 1000
+  },
+  "observation_points": [
+    {
+      "at_ms": 1800,
+      "kind": "settled",
+      "label": "目标段最后一条译出 main-relay-de 完成，本段结论落定",
+      "source": "handoff:main-relay-de.voiced_ms"
+    }
+  ],
+  "event_timeline": [
+    {
+      "kind": "origin_available",
+      "at_ms": 1000
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1100,
+      "handoff_id": "ghost-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1100,
+      "handoff_id": "main-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1400,
+      "handoff_id": "ghost-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1400,
+      "handoff_id": "main-pivot",
+      "booth": "mesa",
+      "from": "es",
+      "to": "en"
+    },
+    {
+      "kind": "handoff_heard",
+      "at_ms": 1500,
+      "handoff_id": "main-relay-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    },
+    {
+      "kind": "handoff_voiced",
+      "at_ms": 1800,
+      "handoff_id": "main-relay-de",
+      "booth": "bruecke",
+      "from": "en",
+      "to": "de"
+    }
+  ],
+  "included": {
+    "segments": [
+      "main",
+      "ghost"
+    ],
+    "demands": [
+      "main-de"
+    ],
+    "windows": [
+      "w-mesa-es-en",
+      "w-bruecke-en-de"
+    ],
+    "handoffs": [
+      "main-pivot",
+      "main-relay-de",
+      "ghost-pivot"
+    ]
+  },
+  "excluded": [
+    {
+      "kind": "segment",
+      "id": "ghost",
+      "reason": "mis_cited_segment_real_record_redacted"
+    }
+  ],
+  "redaction_tombstones": [
+    {
+      "segment_id": "ghost",
+      "speaker": "redacted",
+      "language": "xx",
+      "at_ms": 0,
+      "reason": "mis-cited other original segment; real speaker and content omitted",
+      "real_record_omitted": true
+    }
+  ],
+  "mis_citations": [
+    {
+      "id": "misref-main-relay-de-ghost-pivot",
+      "kind": "cross_segment_parent",
+      "citing_handoff_id": "main-relay-de",
+      "citing_field": "parent_id",
+      "cited_handoff_id": "ghost-pivot",
+      "cited_segment_id": "ghost",
+      "fault_code": "different_original",
+      "observable_at_ms": [
+        1800
+      ],
+      "treatment": "fact_preserved_other_segment_record_excluded",
+      "note": "该交接以 parent_id 引用了登记在另一原讲段 ghost 名下的交接 ghost-pivot；回放裁决为 different_original（上游来自其他原讲段）。本包保留引用关系与断点，不收录被误引段的讲者代号与原讲记录内容，archive/clean-show.json 中仅放 redacted 墓碑以维持档案可导入与断点一致。"
+    }
+  ],
+  "consistency": {
+    "compared_at_ms": [
+      1800
+    ],
+    "golden_equals_pack_recompute": true,
+    "pack_report_artifacts_match_recompute": true,
+    "mis_citations_preserved": 1,
+    "redacted_segments": 1
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "role": "中文交接说明、结论对照表与复算步骤"
+    },
+    {
+      "path": "manifest.json",
+      "role": "包清单：源指纹、观察时点、依赖闭包与误引台账"
+    },
+    {
+      "path": "mis-citations.json",
+      "role": "误引事实台账（本次无误引时为空列表）"
+    },
+    {
+      "path": "verify.sh",
+      "role": "离线一键复算与完整性校验入口"
+    },
+    {
+      "path": "bin/relaypack",
+      "role": "linux/amd64 独立复算/校验工具（与服务端同一 replay 引擎）"
+    },
+    {
+      "path": "archive/clean-show.json",
+      "role": "干净档案：可直接导入 LanguageRelay 的场次文档"
+    },
+    {
+      "path": "reports/full-at-<ms>.json",
+      "role": "整场档案在各观察时点、目标段范围的 replay 金标准报告"
+    },
+    {
+      "path": "reports/pack-at-<ms>.json",
+      "role": "用包内干净档案经同一引擎复算的报告"
+    },
+    {
+      "path": "evidence/full-<segment>-at-<ms>.csv",
+      "role": "整场 /evidence 同口径原始证据 CSV"
+    },
+    {
+      "path": "checksums.txt",
+      "role": "包内全部文件的 SHA-256"
+    }
+  ]
+}

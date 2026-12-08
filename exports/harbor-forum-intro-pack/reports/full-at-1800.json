@@ -1,0 +1,127 @@
+{
+  "show_id": "harbor-forum",
+  "as_of_ms": 1800,
+  "segment_id": "intro",
+  "results": [
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-de",
+        "segment_id": "intro",
+        "target": "de",
+        "budget_ms": 1000
+      },
+      "status": "covered",
+      "selected_id": "intro-relay-de",
+      "elapsed_ms": 800,
+      "chain": [
+        {
+          "id": "intro-pivot",
+          "segment_id": "intro",
+          "booth": "mesa",
+          "from": "es",
+          "to": "en",
+          "heard_ms": 1100,
+          "voiced_ms": 1400,
+          "window_id": "w-es-en",
+          "ready_ms": 1000,
+          "wait_ms": 100,
+          "work_ms": 300,
+          "latency_ms": 400
+        },
+        {
+          "id": "intro-relay-de",
+          "segment_id": "intro",
+          "parent_id": "intro-pivot",
+          "booth": "bruecke",
+          "from": "en",
+          "to": "de",
+          "heard_ms": 1500,
+          "voiced_ms": 1800,
+          "window_id": "w-en-de",
+          "ready_ms": 1400,
+          "wait_ms": 100,
+          "work_ms": 300,
+          "latency_ms": 400
+        }
+      ],
+      "candidates": [
+        {
+          "id": "intro-early-de",
+          "voiced_ms": 1600,
+          "fault": {
+            "code": "heard_before_ready",
+            "at_hop": "intro-early-de",
+            "related_id": "intro-pivot"
+          }
+        },
+        {
+          "id": "intro-relay-de",
+          "voiced_ms": 1800,
+          "elapsed_ms": 800
+        }
+      ]
+    },
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-fr",
+        "segment_id": "intro",
+        "target": "fr",
+        "budget_ms": 1100
+      },
+      "status": "covered",
+      "selected_id": "intro-direct-fr",
+      "elapsed_ms": 700,
+      "chain": [
+        {
+          "id": "intro-direct-fr",
+          "segment_id": "intro",
+          "booth": "salon",
+          "from": "es",
+          "to": "fr",
+          "heard_ms": 1020,
+          "voiced_ms": 1700,
+          "window_id": "w-es-fr",
+          "ready_ms": 1000,
+          "wait_ms": 20,
+          "work_ms": 680,
+          "latency_ms": 700
+        }
+      ],
+      "candidates": [
+        {
+          "id": "intro-direct-fr",
+          "voiced_ms": 1700,
+          "elapsed_ms": 700
+        }
+      ]
+    },
+    {
+      "origin": {
+        "id": "intro",
+        "speaker": "facilitator",
+        "language": "es",
+        "at_ms": 1000
+      },
+      "demand": {
+        "id": "intro-it",
+        "segment_id": "intro",
+        "target": "it",
+        "budget_ms": 450
+      },
+      "status": "missing",
+      "candidates": []
+    }
+  ]
+}

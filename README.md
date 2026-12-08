@@ -52,3 +52,19 @@ curl -fsS 'http://127.0.0.1:8090/shows/harbor-forum/evidence?segment=intro' -o i
 - `handoffs` 记录何时听、何时译出、译台和声称的输入/输出语向、原段号。有 `parent_id` 就按该确切交接找上游，空值表示直听原讲。只能使用计划口径的一跳和二跳。导入保留缺失上游、时间颠倒、反向、窗外等业务坏记录，回放给出可追查的断点。
 - 原讲或上一跳输出完成才可开始听，同刻可以交接。等待等于听到时点减去上游就绪时点，处理耗时等于输出减去听到时点；逐跳耗时为两者之和。最早完成的可核验候选胜出，同刻按交接编号排序；超过总时限为 `late`，按时为 `covered`。出现目标语输出但所有候选均有断点为 `broken`，观察范围内没有该段目标语输出为 `missing`。
 - 一张场次文档最大 2 MiB，每种记录最多 2000 条，同段同目标语最多 16 条需求。各类编号在本类内唯一，为英文字母开头且仅含英文字母、数字、连字符和下划线。语言标签以 2–3 个小写英文字母开头，可以带至多两个由小写字母和数字组成的短后缀。所有时间为同一个场内时钟上的整数毫秒，范围 0 至 86400000，未给出的毫秒字段取 0。数据目录由单个进程管理。
+
+## 单段交接包导出（带走一段，在干净档案里复算）
+
+会后只允许带走一个原讲段时，用段导出工具切出该段**真正依赖的闭包**：该段全部需求、登记在该段名下的全部交接及沿 `parent_id` 递归的父链、闭包方向匹配到的全部许可窗（含重叠窗）、以及指定观察时点。包内同时写入整场金标准 replay 报告、包内干净档案的复算报告、同口径证据 CSV、依赖清单与误引台账，并自带 linux/amd64 校验工具和 `checksums.txt`。
+
+```sh
+go run ./cmd/relaypack export -show fixtures/forum.json -segment intro \
+  -out exports/harbor-forum-intro-pack -at 1000,1799,1800,1950
+sh exports/harbor-forum-intro-pack/verify.sh
+sh scripts/export-intro-pack.sh        # 重新生成主包与 tar.gz 并自检
+sh scripts/verify-pack-http.sh         # 两个独立服务：整场档案 vs 包内干净档案，replay 逐字节比对
+```
+
+包内 `archive/clean-show.json` 是通过严格导入校验的标准场次文档，可直接 POST 给任意 LanguageRelay 实例或在浏览器操作台导入；同一时点下的获选结果、未满足需求（covered/late/broken/missing）与全部候选断点与整场查看一致。导出器在内存中即断言切片重放与整场重放逐字段相等，落盘后 `relaypack verify` 再独立校验指纹、校验和与报告。
+
+**误引处理**：若目标段交接的 `parent_id` 指向登记在另一原讲段名下的父交接，回放裁决为 `different_original`。包在 `mis-citations.json` 保留误引事实（引用方、字段、被引父交接、被引段稳定编号、断点码、可观察时点）并保留被引父交接记录以维持断点不变；被误引段自身的讲者代号与原讲记录内容不写入包内任何文件，`archive/clean-show.json` 仅放 `speaker:"redacted"`、`language:"xx"`、`at_ms:0` 的墓碑段以保持引用可解析、档案可导入。导出时有泄密守卫扫描。合成误引用例的端到端演示见 `sh scripts/export-miscitation-demo.sh` 与 `internal/export/pack_test.go`。已生成的交付物说明见 `exports/README.md`。
